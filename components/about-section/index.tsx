@@ -29,7 +29,7 @@ export default function AboutSection({ page }: Props) {
             source={page.heroImage}
             alt={page.heroImage.alt}
             width={480}
-            height={252}
+            height={360}
             componentIndex={0}
             className='object-cover object-center'
             sizes='100vw'
