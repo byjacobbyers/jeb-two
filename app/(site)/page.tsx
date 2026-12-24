@@ -25,7 +25,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
       const result = {
         title: global[0].seo.metaTitle || defaultMetadata.title,
         description: global[0].seo.metaDesc || defaultMetadata.description,
-        image: urlFor(seoImage).width(800).height(600).url(),
+        image: urlFor(seoImage).width(1200).height(630).url(),
       };
 
       return {
