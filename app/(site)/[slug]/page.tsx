@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       metadataBase: defaultMetadata.metadataBase,
       generator: 'Next.js',
-      applicationName: 'Jacob Byers | Frontend Engineer',
+      applicationName: 'Jacob Byers',
       publisher: 'Jacob Byers',
       title: `${result.title} | Jacob Byers`,
       description: result.description,
