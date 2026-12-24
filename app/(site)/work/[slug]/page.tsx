@@ -12,7 +12,8 @@ import { SiteQuery } from '@/sanity/queries/documents/site-query'
 import { urlFor } from '@/components/sanity-image/url'
 import { metadata as defaultMetadata  } from '@/app/(site)/layout'
 import WorkPage from "@/components/work-single";
-import ProjectJsonLd from "@/components/project-jsonld";
+import JsonLd from "@/components/json-ld"
+import { workGraph } from "@/lib/json-ld"
 
 export async function generateStaticParams() {
 	const pages = await client.fetch(WorkPathsQuery)
@@ -46,9 +47,6 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
 			description: page.seo?.metaDesc
 				? page.seo.metaDesc
 				: global?.[0]?.seo?.metaDesc || defaultMetadata.description,
-			keywords: page.seo?.metaKeys
-				? page.seo.metaKeys
-				: global?.[0]?.seo?.metaKeys || defaultMetadata.keywords,
 			image: page.seo?.shareGraphic?.asset?.url
 				? page.seo.shareGraphic.asset.url
 				: global?.[0]?.seo?.shareGraphic?.asset?.url,
@@ -57,7 +55,7 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
 		return {
 			metadataBase: defaultMetadata.metadataBase,
 			generator: 'Next.js',
-			applicationName: 'Jacob Byers | Frontend Engineer',
+			applicationName: 'Jacob Byers',
 			publisher: 'Jacob Byers',
 			title: `${result.title} | Jacob Byers`,
 			description: result.description,
@@ -95,7 +93,7 @@ export default async function Work({ params }: { params: Promise<{ slug: string 
 
     return (
       <>
-        <ProjectJsonLd project={page} />
+        <JsonLd id="project-ld-json" data={workGraph(page)} />
         <WorkPage page={page} />
       </>
     );

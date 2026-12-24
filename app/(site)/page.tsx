@@ -11,9 +11,8 @@ import { WorksQuery } from "@/sanity/queries/documents/work-query";
 // Components
 import HomePage from "@/components/home-single"
 import { urlFor } from "@/components/sanity-image/url"
-import HomePageJsonLd from "@/components/homepage-jsonld"
-import OrganizationJsonLd from "@/components/organization-jsonld"
-import ProjectListJsonLd from "@/components/projectlist-jsonld";
+import JsonLd from "@/components/json-ld"
+import { homeGraph } from "@/lib/json-ld"
 import { metadata as defaultMetadata } from '@/app/(site)/layout';
 
 export const generateMetadata = async (): Promise<Metadata> => {
@@ -32,7 +31,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
       return {
         metadataBase: defaultMetadata.metadataBase,
         generator: 'Next.js',
-        applicationName: 'Jacob Byers | Frontend Engineer',
+        applicationName: 'Jacob Byers',
         publisher: 'Jacob Byers',
         title: `${result.title} | Jacob Byers`,
         description: result.description,
@@ -47,6 +46,9 @@ export const generateMetadata = async (): Promise<Metadata> => {
               alt: result.title,
             },
           ],
+        },
+        alternates: {
+          canonical: '/',
         },
       };
     }
@@ -66,6 +68,7 @@ export default async function Home() {
     const { data: works } = await sanityFetch({
       query: WorksQuery,
     });
+    const { data: global } = await sanityFetch({ query: SiteQuery });
 
     if (!page || !works) {
       return notFound()
@@ -73,9 +76,7 @@ export default async function Home() {
 
     return (
       <>
-        <HomePageJsonLd />
-        <OrganizationJsonLd />
-        <ProjectListJsonLd />
+        <JsonLd id="home-ld-json" data={homeGraph(global?.[0], works)} />
         <HomePage page={page} work={works} /> 
       </>
     );
